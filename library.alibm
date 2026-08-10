@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AetherOSLibraryManifest version="1.0">
+    <!-- Kütüphane Kimlik ve Metadata Bilgileri -->
+    <Metadata>
+        <Name>AetherOS Example Library</Name>
+        <Identifier>org.aetheros.lib.example</Identifier>
+        <Version>1.0.0</Version>
+        <ABI>1.0</ABI>
+        <Author>AetherOS Development Team</Author>
+        <License>MIT</License>
+        <Description>A baseline dynamic library manifest for AetherOS (.alib target).</Description>
+    </Metadata>
+
+    <!-- Hedef Mimari ve İşletim Sistemi Modu -->
+    <TargetEnvironment>
+        <Architecture>aarch64</Architecture>
+        <Subsystem>UserMode</Subsystem> <!-- KernelMode veya UserMode -->
+        <MinOSVersion>1.0.0</MinOSVersion>
+    </TargetEnvironment>
+
+    <!-- Bağlanması Gereken Diğer .alib Kütüphaneleri -->
+    <Dependencies>
+        <Dependency name="lib0.alib" minVersion="1.2.0" required="true" />
+        <Dependency name="lib1.alib" minVersion="2.0.0" required="true" />
+    </Dependencies>
+
+    <!-- Dışa Aktarılan (Export Edilen) Fonksiyon ve Semboller -->
+    <Exports>
+        <HeaderDirectory>include/</HeaderDirectory>
+        <PublicSymbols>
+            <Symbol type="function" visibility="global">
+                <Name>aether_lib_init</Name>
+                <ReturnType>int32_t</ReturnType>
+                <Parameters>
+                    <Param type="void*" name="context" />
+                </Parameters>
+            </Symbol>
+            <Symbol type="function" visibility="global">
+                <Name>aether_lib_version</Name>
+                <ReturnType>const char*</ReturnType>
+            </Symbol>
+        </PublicSymbols>
+    </Exports>
+
+    <!-- Derleyici ve Bağlayıcı (Linker) Yapılandırması -->
+    <BuildConfiguration>
+        <Compiler>aether-gcc</Compiler>
+        <Standard>c17</Standard>
+        <Optimization>O2</Optimization>
+        <OutputFormat>alib</OutputFormat>
+        <OutputFileName>libexample.alib</OutputFileName>
+        
+        <SourceFiles>
+            <Source>code0.c</Source>
+            <Source>code1.c</Source>
+            <Source>code0.c</Source>
+        </SourceFiles>
+
+        <IncludeDirectories>
+            <Include>include/</Include>
+            <Include>src/internal/</Include>
+        </IncludeDirectories>
+
+        <Flags>
+            <Flag>-fPIC</Flag>
+            <Flag>-Wall</Flag>
+            <Flag>-Wextra</Flag>
+            <Flag>-D_AETHER_OS_BUILD</Flag>
+        </Flags>
+    </BuildConfiguration>
+</LibraryManifest>
